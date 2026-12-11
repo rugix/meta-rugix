@@ -28,11 +28,26 @@ For details, check out
 
 We only support Yocto LTS releases and maintain a dedicated branch for each (e.g., `wrynose`, `scarthgap`, `kirkstone`). Non-LTS Yocto releases are not officially supported.
 
-This branch targets Yocto Scarthgap.
+This branch targets Yocto Scarthgap. Building Rugix Ctrl and Rugix Bundler
+requires a newer Rust toolchain than Scarthgap provides. Use the
+`scarthgap/rust` branch of
+[`meta-lts-mixins`](https://git.yoctoproject.org/meta-lts-mixins) to add the
+required Rust and Cargo recipes.
 
 ## Getting Started
 
-We provide [kas](https://github.com/siemens/kas)-based [examples](./examples/) to help you get started quickly.
+To try Rugix on Scarthgap, use one of the
+[kas](https://github.com/siemens/kas)-based [examples](./examples/), which
+already include the Rust mixin.
+
+For an existing Scarthgap project, run these commands from your initialized
+Yocto build directory to add the mixin to `conf/bblayers.conf`.
+
+```sh
+git clone --branch scarthgap/rust \
+  https://git.yoctoproject.org/meta-lts-mixins ../meta-lts-mixins-rust
+bitbake-layers add-layer ../meta-lts-mixins-rust
+```
 
 ## Provided Layers
 
@@ -52,8 +67,8 @@ Depending on your project and requirements, you may need to adapt those layers o
 
 ## Rugix Admin
 
-Scarthgap examples select Rugix Ctrl 1.3.1 and omit Rugix Admin and its
-privileged operation daemon by default.
+The Scarthgap examples omit Rugix Admin and its privileged operation daemon
+by default.
 
 Building Rugix Admin's frontend requires a `nodejs-native` recipe that meets
 [Vite 8's Node.js requirements](https://v8.vite.dev/guide/): Node.js 20.19+ or
